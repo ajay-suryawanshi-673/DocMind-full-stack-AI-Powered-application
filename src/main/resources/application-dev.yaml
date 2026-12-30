@@ -15,11 +15,15 @@ spring:
         format_sql: true
 
   ai:
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
     google:
       genai:
         api-key: ${GEMINI_API_KEY}
         chat:
-          model: gemini-2.5-flash
+          model: gemini-3.5-flash-lite
           temperature: 0.2
 
     ollama:
@@ -52,27 +56,27 @@ app:
     similarity-threshold: 0.0
 
   cors:
-    allowed-origins: http://localhost:8081,http://localhost:5173
+    allowed-origins: "http://localhost:3000,http://localhost:5173,http://localhost:8081"
     allowed-methods: GET,POST,PUT,DELETE,OPTIONS
     allowed-headers: "*"
 
-#jwt configurations
 
 
-#jwt:
-#  secret: ${JWT_SECRET:sdafasfasfasdhfojhascapfdaDHAfbashfabfashfasbfshfdasfhqf}
-#  expiration: 3600000
-#
-#
-#bootui:
-#  enabled: ON
-#
-#
-#logging:
-#  level:
-#    org:
-#      springframework:
-#        ai:
-#          chat:
-#            client:
-#              advisor: DEBUG
+
+jwt:
+  secret: ${JWT_SECRET:sdafasfasfasdhfojhascapfdaDHAfbashfabfashfasbfshfdasfhqf}
+  expiration: 3600000
+
+
+bootui:
+  enabled: ON
+
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
