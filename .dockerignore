@@ -1,0 +1,7 @@
+.git
+.idea
+target
+frontend
+frontend_backup
+docker-compose.yml
+*.md
