@@ -19,6 +19,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.Arrays;
 
 @Configuration
 @RequiredArgsConstructor
@@ -26,6 +31,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter authenticationFilter;
+    private final AppProperties appProperties;
 
 
     @Bean
@@ -65,6 +71,32 @@ public class SecurityConfig {
         return httpSecurity.build();
     }
 
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(
+                Arrays.stream(appProperties.getCors().getAllowedOrigins().split(","))
+                        .map(String::trim)
+                        .toList()
+        );
+        configuration.setAllowedMethods(
+                Arrays.stream(appProperties.getCors().getAllowedMethods().split(","))
+                        .map(String::trim)
+                        .toList()
+        );
+        configuration.setAllowedHeaders(
+                Arrays.stream(appProperties.getCors().getAllowedHeaders().split(","))
+                        .map(String::trim)
+                        .toList()
+        );
+        configuration.setAllowCredentials(true);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", configuration);
+        return source;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
