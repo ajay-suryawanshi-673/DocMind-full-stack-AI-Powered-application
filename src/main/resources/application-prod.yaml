@@ -29,8 +29,7 @@ spring:
 
     model:
       chat: google-genai
-      embedding:
-        text: google-genai
+      embedding: google-genai
 
     vectorstore:
       pgvector:
